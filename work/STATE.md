@@ -50,6 +50,10 @@
   설치됨, admission 197개 대학·2024~2026, satellites 3개 mounted, structured 2027/2028 201개 대학.
   한계: knowledge.ready=false(레코드 0), inference_verified=false(파일럿에서 검증),
   exe 4분할 미포함이라 Pages에서 설치파일 다운로드는 아직 불가 → Release 분리 후 연결 예정.
+  → 후속 조치(2026-12-01): 같은-origin fetch(`fetch('/downloads/...part0X')` + 크기·SHA-256
+  `20e8e58…` 검증) 구조라 Pages 루트에 4분할을 직접 포함시키는 것으로 해결.
+  `prinz1cha79.github.io`에 `downloads/part01~04` push(10cf0c6) — Pages는 CSP 헤더를
+  보내지 않으므로 same-origin 조각 다운로드가 그대로 동작. 빌드 후 버튼 정상화 예정.
   인증은 `gh auth login --web`으로 `prinz1cha79` 로그인 후 진행.
 - `D:\ai-labs\career-private-review\` 생성 + 압축 해제 (기존 `career-guidance-ai` 미수정).
 - `.gitignore`(바이너리 제외) 작성, `git init` 로컬만 수행. push·remote 미설정.
