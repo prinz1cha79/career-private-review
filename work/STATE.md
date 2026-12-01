@@ -79,6 +79,10 @@
 - 사용자가 깨져 보이면 브라우저 강력 새로고침(Ctrl+Shift+R)으로 해결.
   (서버 바이트·DOM·title 모두 정상 확인済)
 
+## 파일럿 규칙 (2026-12-01 확정)
+- 파일럿 질문·답변 수집은 항상 Chrome 실측(Pages 실사이트)으로 한다. API 직접 호출은
+  코드 경로 확인용으로만 쓰고 파일럿 판정 근거로 삼지 않는다.
+
 ## 남은 작업과 다음 행동 (2026-12-01 갱신)
 1. repo 2개 live: `career-private-review`(소스, public) + `prinz1cha79.github.io`(Pages).
    exe 4분할은 Pages 루트에 직접 포함으로 해결됨.
