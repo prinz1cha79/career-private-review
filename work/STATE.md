@@ -69,6 +69,16 @@
   parts 크기 4건, 결합 해시 대조, CSP 8010 확인. exe 결합 임시파일 삭제 완료.
 - 실행하지 않은 것: GitHub repo 생성·push, Vercel 배포, WORKLOG 갱신, 설치본 재결합 배포.
 
+## 주의 (2026-12-01, index.html 인코딩 사고)
+- `?v=` 해시 교체에 PowerShell Get/Set-Content를 써서 index.html이 깨짐
+  (54,044B·`?` 3,185개·`<` 91개 손실). Pages에 깨진 채로 배포됨.
+- 복구: git blob(be69efb)의 원본 바이트에 해시 2건만 바이트 교체하는
+  python 스크립트로 재생성 → 양 repo push → live 바이트 검증 완료
+  (57,218B·UTF-8·meta·진차로·`<` 1533개·`?` 11개·webfetch 정상 렌더).
+  이후 dist 텍스트 수정은 반드시 바이트 단위 스크립트로 한다.
+- 사용자가 깨져 보이면 브라우저 강력 새로고침(Ctrl+Shift+R)으로 해결.
+  (서버 바이트·DOM·title 모두 정상 확인済)
+
 ## 남은 작업과 다음 행동 (2026-12-01 갱신)
 1. repo 2개 live: `career-private-review`(소스, public) + `prinz1cha79.github.io`(Pages).
    exe 4분할은 Pages 루트에 직접 포함으로 해결됨.
