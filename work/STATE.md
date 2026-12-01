@@ -82,6 +82,8 @@
 ## 파일럿 규칙 (2026-12-01 확정)
 - 파일럿 질문·답변 수집은 항상 Chrome 실측(Pages 실사이트)으로 한다. API 직접 호출은
   코드 경로 확인용으로만 쓰고 파일럿 판정 근거로 삼지 않는다.
+- 지적 해소 루프는 docs/PILOT_FOLLOWUP_LOOP.md 를 따른다: 판정 → 데이터/코드 보완 →
+  테스트 → 재검증 → 기록. 남은 부채는 REPORT에 적고 넘어가지 않는다.
 
 ## 남은 작업과 다음 행동 (2026-12-01 갱신)
 1. repo 2개 live: `career-private-review`(소스, public) + `prinz1cha79.github.io`(Pages).
