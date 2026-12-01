@@ -51,7 +51,10 @@
 5. 위성앱(`tools/admission-search`, `/satellites`)은 상담 조회와 동일 출처·범위인지 대조 후 수정.
 
 ## 차단 사항과 재현 방법
-- 차단: GitHub repo명·공개범위 최종 확정값 없음 → push 보류 중. 확정되면 아래로 재개.
-  `cd D:\ai-labs\career-private-review; git add .; git commit -m "Restore ..."; gh repo create ... --private --source=. --push`
+- 차단(2026-12-01): 실행 PC에 `gh` CLI 없음 → repo 생성·push 미실행. 로컬은 2개 커밋까지 준비됨
+  (`fbb51e0`, `be69efb`). exe 4분할은 `.gitignore`로 제외, 추적 용량은 약 38MB.
+  재개: GitHub에서 빈 private repo `career-private-review` 생성 후 아래 실행.
+  `cd D:\ai-labs\career-private-review; git remote add origin <URL>; git push -u origin master`
+  또는 `winget install GitHub.cli` 후 `gh repo create career-private-review --private --source=. --push`.
 - 해시 불일치(txt vs 실물)는 배포 전 `sha256.txt` 또는 다운로드 안내 중 어느 쪽을 정본으로 할지 결정 필요.
 - 개인정보·비밀값은 코드·로그·커밋에 포함하지 않음. 가상 질문에 실명·학번·연락처 사용 금지.
