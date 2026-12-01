@@ -1,0 +1,57 @@
+# STATE — career-private-review (추출본 운영)
+
+## 목표와 완료 조건
+- 목표: `career-private-review-source-2026-12-01.zip`을 `D:\ai-labs\career-private-review\`에 복원하고,
+  파일럿 품질 확인 → 진학(2028 전형계획·모집요강) 확충 → 진로 → 위성앱 정확도 순으로 진행.
+  개인정보 포함 금지, 공식 데이터만 사용. Vercel 비용이 크면 보류하고 로컬 확인 우선.
+- 완료 조건(단위 1): zip 무결성·구조·로컬연결·해시 대조를 실행 결과로 확인, git 로컬 초기화까지.
+  GitHub push·Vercel 배포는 별도 승인 후.
+
+## 확인된 사실과 결정
+- zip: `D:\ai-labs\career-private-review-source-2026-12-01.zip`, 75,650,850 bytes, 항목 71개.
+- 해제: `D:\ai-labs\career-private-review\dist\` + `.openai/hosting.json`. 총 102,956,369 bytes(약 98MB).
+- 화면: `dist/index.html` 진차로 앱(상담/자기이해/진로탐색/진학탐색/더보기>지원계획·탐구설계·등급변환…),
+  스크린샷과 구조 일치. `app.js` 선두가 `window.JC_HOSTED_CONFIG` + `JCBridge` 분기.
+- 로컬 연결: `hosted-config.js`=`{enabled:true}`,
+  `hosted-bridge.js` `BASE=http://127.0.0.1:8010` + 승인(`/api/v1/bridge/approval-v2/`) 후 GET/POST 허용 목록.
+  CSP도 `connect-src http://127.0.0.1:8010`. 클라우드 LLM·외부 전송 없음.
+- 설치본: `dist/downloads/` part01~04(16MB×3 + 14,919,592) 결합 65,251,240 bytes.
+  결합 SHA-256=`20e8e5885d122f665c0cc8d2ec119979e6292327bd34ce0d0df37314f842c8c4`.
+  동봉 `sha256.txt`의 `d2c768d2…`와 불일치 → txt는 구 리뷰판, 실물은 WORKLOG D290의 최신 빌드 해시와 일치.
+  화면 버튼 표기 약 63MB와 부합.
+- 무거운 것: exe 분할 65MB + `student-offline/engine.wasm` 10,838,652 + `safari.wasm` 17,641,894.
+  Vercel 보류 결정과 일치. git은 `dist/downloads` 바이너리 제외(`.gitignore`), Release로 분리 예정.
+- 사용자 결정(2026-12-01): 폴더=`career-private-review`, GitHub=새 private repo,
+  Vercel=보류·로컬 확인, 진학 우선=2028 전형계획·모집요강.
+- 기존 제품 SSOT: `D:\ai-labs\career-guidance-ai\docs\WORKLOG.md`(D366 최신),
+  파일럿 목록=`evaluation/student_voice_1000/PILOT_INDEX.md`,
+  자료·코드 위치=`docs/PC_COUNSELING_DATA_AND_QA.md`.
+  ChatGPT 파일럿 기록은 위 runs/`REPORT.md`+`COMPARISON.html`+`manifest.json`에 누적.
+- Codex `career ai` 세션: id `019ff0fd-f35c-7e70-bc08-a941cd5f3c88`
+  (2026-08-11, 구 LangGraph/direct 구조 시절) → 참고만, 현행은 `local_app/` 기준.
+- 상담 함수(현행, `career-guidance-ai/local_app/`): `routing.py`(위기·PII·도구추천),
+  `pipeline.py`(1턴 라우팅→검색→LLM 1회→후처리), `counseling_cards.py`,
+  `counseling_scope_guidance.py`, `activity_constraints.py`, `career.py`(CareerCatalog),
+  `structured.py`·`admission.py`·`admission_browse.py`(정형 입시), `satellites.py`,
+  `prompting.py`·`postprocess.py`. 연구용 `core/`·`api/main.py`는 수정 금지(보존).
+
+## 완료한 변경과 검증 결과
+- `D:\ai-labs\career-private-review\` 생성 + 압축 해제 (기존 `career-guidance-ai` 미수정).
+- `.gitignore`(바이너리 제외) 작성, `git init` 로컬만 수행. push·remote 미설정.
+- 검증: zip 항목 수(71), 해제 총량, `index.html`/`hosted-bridge.js` 선두,
+  parts 크기 4건, 결합 해시 대조, CSP 8010 확인. exe 결합 임시파일 삭제 완료.
+- 실행하지 않은 것: GitHub repo 생성·push, Vercel 배포, WORKLOG 갱신, 설치본 재결합 배포.
+
+## 남은 작업과 다음 행동
+1. `gh repo create <name> --private` + 첫 push(바이너리 제외) — repo명 확정 후 실행.
+2. exe 4분할은 GitHub Release 자산으로 별도 업로드, `hosted-download` 흐름과 해시 문구 갱신 검토.
+3. 로컬 파일럿 루프開始: `local_app` 8010 + Ollama(`gemma3n:e2b`/GPU `gemma4:e4b-it-qat`, `think:False`)로
+   파일럿 질문 → `evaluation/student_voice_1000/runs/<ID>/REPORT.md` 기록.
+4. 진학 확충: `local_app/data/admission/` + `packs_bundled/` 2028 팩을 관리대장 경유로 승격(공식 원문만).
+5. 위성앱(`tools/admission-search`, `/satellites`)은 상담 조회와 동일 출처·범위인지 대조 후 수정.
+
+## 차단 사항과 재현 방법
+- 차단: GitHub repo명·공개범위 최종 확정값 없음 → push 보류 중. 확정되면 아래로 재개.
+  `cd D:\ai-labs\career-private-review; git add .; git commit -m "Restore ..."; gh repo create ... --private --source=. --push`
+- 해시 불일치(txt vs 실물)는 배포 전 `sha256.txt` 또는 다운로드 안내 중 어느 쪽을 정본으로 할지 결정 필요.
+- 개인정보·비밀값은 코드·로그·커밋에 포함하지 않음. 가상 질문에 실명·학번·연락처 사용 금지.
