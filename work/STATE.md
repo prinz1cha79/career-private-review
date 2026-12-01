@@ -72,8 +72,10 @@
 ## 남은 작업과 다음 행동 (2026-12-01 갱신)
 1. repo 2개 live: `career-private-review`(소스, public) + `prinz1cha79.github.io`(Pages).
    exe 4분할은 Pages 루트에 직접 포함으로 해결됨.
-2. 파일럿 D367 시작됨 (Pages 실사이트, 연세 2028): Q1 통과, Q2 미흡(수능최저 무근거 단정) →
-   정형조회 강제 수정이 다음 단위. 기록: `runs/d367-pages-20261201/` + PILOT_INDEX + WORKLOG.
+2. 파일럿 D367 완료 (Pages 실사이트 Q1 + API 재검증 Q2): Q1 통과.
+   Q2 1차 미흡(수능최저 무근거 "없음" 단정) → `career-guidance-ai`에 후속 지시어
+   정형조회 계승 수정(`_resolve_plan_followup`, 테스트 6개·관련 104 통과·기존 실패 3건 동일) 후
+   동일 질문 재검증 통과(2028 실제값·R2·LLM 0회). 기록: `runs/d367-pages-20261201/` + PILOT_INDEX + WORKLOG.
 3. 진학 확충: `local_app/data/admission/` + `packs_bundled/` 2028 팩을 관리대장
    (`분야_연도_..._v버전_검증상태` 파일명 규칙) 경유로 승격(공식 원문만).
 4. 위성앱(`tools/admission-search`, `/satellites`)은 상담 조회와 동일 출처·범위인지 대조 후 수정.
