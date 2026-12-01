@@ -35,7 +35,10 @@
   `structured.py`·`admission.py`·`admission_browse.py`(정형 입시), `satellites.py`,
   `prompting.py`·`postprocess.py`. 연구용 `core/`·`api/main.py`는 수정 금지(보존).
 
-## 완료한 변경과 검증 결과
+## 완료한 변경과 검증 결과(2026-12-01 추가)
+- GitHub private repo 생성·push 완료: `https://github.com/prinz1cha79/career-private-review`
+  (branch `master` → `origin/master` 추적). exe 4분할은 제외, Pages 미설정.
+  인증은 `gh auth login --web`으로 `prinz1cha79` 로그인 후 진행.
 - `D:\ai-labs\career-private-review\` 생성 + 압축 해제 (기존 `career-guidance-ai` 미수정).
 - `.gitignore`(바이너리 제외) 작성, `git init` 로컬만 수행. push·remote 미설정.
 - 검증: zip 항목 수(71), 해제 총량, `index.html`/`hosted-bridge.js` 선두,
