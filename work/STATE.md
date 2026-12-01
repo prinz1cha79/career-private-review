@@ -44,6 +44,12 @@
   project Pages의 `/career-private-review/` 하위경로에서는 앱 내 절대경로(`/tools/`,
   `/app.js`, `/xxx.json` 등 50여 곳)가 깨지므로, byte-identical 루트 서빙이 필요했음.
   Pages source=master / 로 활성화, `https://prinz1cha79.github.io/` 발행.
+  live 검증: webfetch로 루트 200 확인 — 상담/자기이해/진로탐색/진학탐색/더보기(지원계획·탐구설계·
+  등급변환·면접연습·생기부·오답·내 기록) 전체 렌더. `/try/`, 위성앱(`/tools/`) 경로도 dist에 포함.
+  로컬 브리지 검증(이 PC): 8010 응답, Ollama 0.40.18 실행 중, 선택 모델 `gemma4:e4b-it-qat`
+  설치됨, admission 197개 대학·2024~2026, satellites 3개 mounted, structured 2027/2028 201개 대학.
+  한계: knowledge.ready=false(레코드 0), inference_verified=false(파일럿에서 검증),
+  exe 4분할 미포함이라 Pages에서 설치파일 다운로드는 아직 불가 → Release 분리 후 연결 예정.
   인증은 `gh auth login --web`으로 `prinz1cha79` 로그인 후 진행.
 - `D:\ai-labs\career-private-review\` 생성 + 압축 해제 (기존 `career-guidance-ai` 미수정).
 - `.gitignore`(바이너리 제외) 작성, `git init` 로컬만 수행. push·remote 미설정.
