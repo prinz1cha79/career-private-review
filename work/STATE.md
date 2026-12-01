@@ -69,13 +69,14 @@
   parts 크기 4건, 결합 해시 대조, CSP 8010 확인. exe 결합 임시파일 삭제 완료.
 - 실행하지 않은 것: GitHub repo 생성·push, Vercel 배포, WORKLOG 갱신, 설치본 재결합 배포.
 
-## 남은 작업과 다음 행동
-1. `gh repo create <name> --private` + 첫 push(바이너리 제외) — repo명 확정 후 실행.
-2. exe 4분할은 GitHub Release 자산으로 별도 업로드, `hosted-download` 흐름과 해시 문구 갱신 검토.
-3. 로컬 파일럿 루프開始: `local_app` 8010 + Ollama(`gemma3n:e2b`/GPU `gemma4:e4b-it-qat`, `think:False`)로
-   파일럿 질문 → `evaluation/student_voice_1000/runs/<ID>/REPORT.md` 기록.
-4. 진학 확충: `local_app/data/admission/` + `packs_bundled/` 2028 팩을 관리대장 경유로 승격(공식 원문만).
-5. 위성앱(`tools/admission-search`, `/satellites`)은 상담 조회와 동일 출처·범위인지 대조 후 수정.
+## 남은 작업과 다음 행동 (2026-12-01 갱신)
+1. repo 2개 live: `career-private-review`(소스, public) + `prinz1cha79.github.io`(Pages).
+   exe 4분할은 Pages 루트에 직접 포함으로 해결됨.
+2. 파일럿 D367 시작됨 (Pages 실사이트, 연세 2028): Q1 통과, Q2 미흡(수능최저 무근거 단정) →
+   정형조회 강제 수정이 다음 단위. 기록: `runs/d367-pages-20261201/` + PILOT_INDEX + WORKLOG.
+3. 진학 확충: `local_app/data/admission/` + `packs_bundled/` 2028 팩을 관리대장
+   (`분야_연도_..._v버전_검증상태` 파일명 규칙) 경유로 승격(공식 원문만).
+4. 위성앱(`tools/admission-search`, `/satellites`)은 상담 조회와 동일 출처·범위인지 대조 후 수정.
 
 ## 차단 사항과 재현 방법
 - 차단(2026-12-01): 실행 PC에 `gh` CLI 없음 → repo 생성·push 미실행. 로컬은 2개 커밋까지 준비됨
