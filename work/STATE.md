@@ -55,6 +55,14 @@
   `prinz1cha79.github.io`에 `downloads/part01~04` push(10cf0c6) — Pages는 CSP 헤더를
   보내지 않으므로 same-origin 조각 다운로드가 그대로 동작. 빌드 후 버튼 정상화 예정.
   인증은 `gh auth login --web`으로 `prinz1cha79` 로그인 후 진행.
+  승인 장애 근본원인(2026-12-01): 실행 중이던 8010 서버의 bridge origin이 구 chatgpt.site로
+  고정되어 있어 Pages origin 요청이 403. 구 dev supervisor 2개 중단, 8010 홀더 정리,
+  `%LOCALAPPDATA%\Jincharo\data\browser-origin.txt`를 Pages URL로 교체(구 값 별도 기록),
+  정식 런처(`start_local_student.ps1 -BrowserOrigin …`, 작업디렉터리=프로젝트 루트 — 다른
+  위치에서 실행하면 `No module named 'local_app'`로 실패)로 제품 서버 재시작.
+  상태: origin=github.io, paired=false. curl POST begin의 400은 curl 헤더 문제였고,
+  PowerShell 재현 시 409 "already waiting"로 begin 자체는 정상. 사용자 Chrome 클릭이
+  서버에 도달해 현재 승인 대기 중.
 - `D:\ai-labs\career-private-review\` 생성 + 압축 해제 (기존 `career-guidance-ai` 미수정).
 - `.gitignore`(바이너리 제외) 작성, `git init` 로컬만 수행. push·remote 미설정.
 - 검증: zip 항목 수(71), 해제 총량, `index.html`/`hosted-bridge.js` 선두,
