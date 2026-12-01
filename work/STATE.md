@@ -37,7 +37,13 @@
 
 ## 완료한 변경과 검증 결과(2026-12-01 추가)
 - GitHub private repo 생성·push 완료: `https://github.com/prinz1cha79/career-private-review`
-  (branch `master` → `origin/master` 추적). exe 4분할은 제외, Pages 미설정.
+  (branch `master` → `origin/master` 추적). exe 4분할은 제외.
+  Pages는 Free 플랜에서 private repo 미지원(422) → 사용자 선택으로 `career-private-review`를
+  PUBLIC 전환 후, 루트 서빙용 `https://github.com/prinz1cha79/prinz1cha79.github.io`를 public으로
+  신설. `dist` 내용을 루트에 그대로 push(37.7MB, exe 4분할 제외, `.nojekyll` 포함)한 이유:
+  project Pages의 `/career-private-review/` 하위경로에서는 앱 내 절대경로(`/tools/`,
+  `/app.js`, `/xxx.json` 등 50여 곳)가 깨지므로, byte-identical 루트 서빙이 필요했음.
+  Pages source=master / 로 활성화, `https://prinz1cha79.github.io/` 발행.
   인증은 `gh auth login --web`으로 `prinz1cha79` 로그인 후 진행.
 - `D:\ai-labs\career-private-review\` 생성 + 압축 해제 (기존 `career-guidance-ai` 미수정).
 - `.gitignore`(바이너리 제외) 작성, `git init` 로컬만 수행. push·remote 미설정.
